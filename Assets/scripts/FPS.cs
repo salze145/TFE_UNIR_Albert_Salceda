@@ -1,16 +1,26 @@
+using TMPro;
 using UnityEngine;
 
-public class FPS : MonoBehaviour
+public class FPS: MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private TMP_Text fpsTexto;
+    [SerializeField] private float intervalo = 0.5f;
 
-    // Update is called once per frame
-    void Update()
+    private int frames;
+    private float tiempo;
+
+    // se ejecuta 60 veces por segundo
+    private void Update()
     {
-        
+        frames++;
+        tiempo += Time.unscaledDeltaTime;
+
+        if (tiempo >= intervalo)
+        {
+            float fps = frames / tiempo;
+            fpsTexto.text = $"{Mathf.RoundToInt(fps)} FPS";
+            frames = 0;
+            tiempo = 0f;
+        }
     }
 }

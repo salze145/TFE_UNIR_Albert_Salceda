@@ -12,7 +12,9 @@ public class enemigo_col : MonoBehaviour
     public int danyo;
     //public HUD controlPuntos;
     [SerializeField] int cantidadPuntos;
-  
+    // sonido
+    [SerializeField] private AudioClip hitSonido;
+    [SerializeField] private AudioClip muerteSonido;
     private Collider2D enemigoCol;
     private Rigidbody2D RB2D;
     // para el efecto hit blanco
@@ -44,8 +46,8 @@ public class enemigo_col : MonoBehaviour
     {
         if(collision.gameObject.tag == "Player")
         {
-            
-            
+
+            ControladorAudio.Instance.EjecutarSonido(hitSonido);
             movPlayer.contadorRebote = movPlayer.tiempoTotalRebote;
             
             if(collision.transform.position.x <= transform.position.x)
@@ -63,6 +65,7 @@ public class enemigo_col : MonoBehaviour
             // Verificamos que la colisión ocurrió con el cuerpo (objeto hijo).
             if (collision.otherCollider.transform != transform)
             {
+                
                 GameManager.Instance.PerderVida();
             }
 
@@ -90,7 +93,7 @@ public class enemigo_col : MonoBehaviour
         Destroy(gameObject, 0.5f);
         Debug.Log("enemigo muerto");
         */
-
+        ControladorAudio.Instance.EjecutarSonido(muerteSonido);
         // Sumamos los puntos a través del GameManager
         if (GameManager.Instance != null)
         {

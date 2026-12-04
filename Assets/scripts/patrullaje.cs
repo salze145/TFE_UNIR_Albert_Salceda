@@ -34,16 +34,11 @@ public class patrullaje : MonoBehaviour
         if (!isGrounded())
         {
             Flip();
-            
         }
         else if (Time.time >= tiempoProximoGiro && isFront())
-        //if (isFront())
         {
             Flip();
-            //velocidad *= -1;
         }
-
-
     }
 
     private void Flip()

@@ -99,7 +99,7 @@ public class Boss1_col : MonoBehaviour
 
        vidaBoss -= 1;
        Debug.Log("boss pierde una vida: " + vidaBoss);
-    StartCoroutine(EfectoFlashBlanco());
+        StartCoroutine(EfectoFlashBlanco());
 
     if (vidaBoss <= 0)
     {
@@ -190,6 +190,7 @@ public class Boss1_col : MonoBehaviour
             }
             PanelVictoria.SetActive(true); // muestra el panel de victoria
             //RutinaEsperar();
+            Time.timeScale = 0F;
             RutinaReiniciarEscena();
         }
         

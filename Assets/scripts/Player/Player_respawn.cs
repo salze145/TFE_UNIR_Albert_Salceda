@@ -23,11 +23,12 @@ public class Player_respawn : MonoBehaviour
     private Material materialOriginal;
     private Material materialBlanco;
 
-   
+    // sonido colisión
+    [SerializeField] private AudioClip hitSonido;
 
     //fuerza del rebote al chocar con enemigo
     // private float fuerzaRebote = 2f;
-  
+
 
     //esta variable se utiliza para saber si estamos saltando encima de un enemigo
     private float mediaAltura;
@@ -89,11 +90,13 @@ public class Player_respawn : MonoBehaviour
     {
         if(other.gameObject.CompareTag("enemigo"))
         {
-          ColisionEnemigo(other);
+            ControladorAudio.Instance.EjecutarSonido(hitSonido);
+            ColisionEnemigo(other);
         }
 
         if (other.gameObject.CompareTag("boss"))
         {
+            ControladorAudio.Instance.EjecutarSonido(hitSonido);
             ColisionBoss(other);
         }
     }

@@ -27,6 +27,7 @@ public class Player_mov : MonoBehaviour
     public bool reboteDesdeDerecha;
    
 
+    // sonido de salto
     [SerializeField] private AudioClip saltoSonido;
 
 

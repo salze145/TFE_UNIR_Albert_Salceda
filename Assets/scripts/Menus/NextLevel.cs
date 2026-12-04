@@ -21,8 +21,20 @@ public class NextLevel : MonoBehaviour
 
     public void SiguienteNivel()
     {
-        // aqui tendré que comprobar que no sea el ultimo nivel. si lo fuera mostrariamos la última escena de victoria!!
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        Time.timeScale = 1f;
+        // aqui tendré que comprobar que no sea el ultimo nivel. si lo fuera mostrariamos la última escena de victoria del juego!!
+        int siguienteIndice = SceneManager.GetActiveScene().buildIndex + 1;
+        if (siguienteIndice < SceneManager.sceneCountInBuildSettings)
+        {
+            SceneManager.LoadScene(siguienteIndice);
+        }
+        else
+        {
+            // DE MOMENTO VAMOS AL MENU
+            SceneManager.LoadScene("MenuPrincipal");
+        }
+        
+        //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
 }
